@@ -1,6 +1,6 @@
 name: unpack-site-bundle
-# The publishing connector pushes a few text files per call, so the whole static site (HTML, CSS, JS, PNGs) is
-# pushed as ONE base64 tarball in bundle/. This job unpacks it into the repo root, removes the bundle and commits.
+# The publishing connector pushes a few text files per call, so the whole static site (HTML, CSS, JS, fonts, PNGs) is
+# pushed as ONE base64 tarball in bundle/. This job replaces the site files with the bundle's contents, removes the bundle and commits.
 on:
   push:
     paths: ['bundle/**']
@@ -14,9 +14,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -e
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name bundle -exec rm -rf {} +
           for f in bundle/*.tgz.b64; do base64 -d "$f" | tar xzf - -C . ; done
-          git rm -q -r bundle
+          git rm -q -r --cached bundle || true
+          rm -rf bundle
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "Unpack site bundle" && git push)
+          git diff --cached --quiet || (git commit -m "Unpack site bundle (brand v2)" && git push)
