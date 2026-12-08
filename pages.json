@@ -1,0 +1,152 @@
+[
+ {
+  "path": "/",
+  "title": "Silent Partner OS \u2014 See how your bar is doing without being there",
+  "in_sitemap": true
+ },
+ {
+  "path": "for/owners/",
+  "title": "For bar & restaurant owners \u2014 Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "for/multi-unit/",
+  "title": "For multi-unit operators \u2014 Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "for/investors/",
+  "title": "For silent partners & investors \u2014 Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "for/managers/",
+  "title": "For general managers \u2014 Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/",
+  "title": "Features \u2014 Morning digest, Daily Ops, cash, leakage & more | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/morning-digest/",
+  "title": "Morning Digest for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/daily-ops/",
+  "title": "Daily Ops for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/night-report/",
+  "title": "Night & period reports for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/owner-panel/",
+  "title": "Owner panel & cash for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/investor-seats/",
+  "title": "Investor seats for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/manager-scorecards/",
+  "title": "Manager scorecards for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/comp-discount-leakage/",
+  "title": "Comp & discount leakage for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/margins/",
+  "title": "Margins & plate cost for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/disposables/",
+  "title": "Disposables par & reorder for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/events-reviews/",
+  "title": "Event calendar & reviews for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "features/signage-ticker/",
+  "title": "Signage & ticker (add-on) for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "tools/",
+  "title": "Free tools for bar & restaurant owners | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "tools/comp-leakage-calculator/",
+  "title": "Free comp & discount leakage calculator for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "tools/bar-health-check/",
+  "title": "Bar health check \u2014 free 2-minute quiz for owners | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "tools/owners-weekly-scorecard/",
+  "title": "Free Owner\u2019s Weekly Scorecard template for bars & restaurants | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "start/",
+  "title": "Start your free trial | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "demo/",
+  "title": "Book a demo | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "pricing/",
+  "title": "Pricing (draft) | Silent Partner OS",
+  "in_sitemap": false
+ },
+ {
+  "path": "story/",
+  "title": "Our story \u2014 built inside a working sports bar | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "security/",
+  "title": "Security & data handling | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "partners/",
+  "title": "Partner & referral program | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "privacy/",
+  "title": "Privacy policy (draft) | Silent Partner OS",
+  "in_sitemap": true
+ },
+ {
+  "path": "terms/",
+  "title": "Terms of service (placeholder) | Silent Partner OS",
+  "in_sitemap": false
+ },
+ {
+  "path": "404.html",
+  "title": "Page not found | Silent Partner OS",
+  "in_sitemap": false
+ }
+]

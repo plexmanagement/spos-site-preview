@@ -1,0 +1,3 @@
+# PREVIEW: block everything. At launch set PREVIEW=False in src/site_config.py and rebuild.
+User-agent: *
+Disallow: /
