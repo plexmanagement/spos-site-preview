@@ -1,15 +1,12 @@
 """Brand assets and small UI atoms (icons, logo, mock product panels). All mock numbers are SAMPLE data for a
 fictional 'Sample Tavern' and are labelled SAMPLE DATA on screen."""
 
-LOGO_MARK = ('<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#F5A524"/>'
-             '<path d="M23.6 8.6a12.2 12.2 0 1 0 8.2 19.9A13.6 13.6 0 0 1 23.6 8.6z" fill="#0B0F14"/>'
-             '<circle cx="28.6" cy="12.2" r="3.1" fill="#0B0F14"/></svg>')
-
-def wordmark():
-    return f'{LOGO_MARK}<span class="wm">Silent Partner<span class="os">OS</span></span>'
-
-FAVICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#F5A524"/>'
-               '<path d="M23.6 8.6a12.2 12.2 0 1 0 8.2 19.9A13.6 13.6 0 0 1 23.6 8.6z" fill="#0B0F14"/><circle cx="28.6" cy="12.2" r="3.1" fill="#0B0F14"/></svg>')
+# REAL SPOS brand (copied read-only from https://silentpartneros.com/static/brand/ ; repo path app/static/brand/):
+#   apple-touch.png = the app's top-bar and login mark (white rounded tile with the blue SP), favicon-32.png, sp-lockup-dark.png
+# The app's wordmark is plain text ".sp-word" = "SILENT PARTNER" (DM Sans 600, +.08em tracking); "OS" is set in the accent ink.
+def wordmark(R='@/'):
+    return (f'<img class="mark" src="{R}assets/brand/apple-touch.png" width="28" height="28" alt="" decoding="async">'
+            '<span class="wm">Silent Partner<span class="os">OS</span></span>')
 
 _P = {
  'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -41,7 +38,8 @@ def ico(name, cls=''):
 
 # ------------------------------------------------------------------ mock product panels (SAMPLE DATA)
 def _bar(title):
-    return f'<div class="mock-bar"><i></i><i></i><i></i><span class="t">{title}</span><span class="sample">SAMPLE DATA</span></div>'
+    return ('<div class="mock-bar"><img src="@/assets/brand/apple-touch.png" alt="" width="22" height="22"><span class="t">SILENT PARTNER</span>'
+            f'<span class="sw">Sample Tavern</span><span class="bt">{title}</span><span class="sample">SAMPLE DATA</span></div>')
 
 def _kpi(l, v, d='', cls=''):
     return f'<div class="kpi"><div class="l">{l}</div><div class="v">{v}</div><div class="d {cls}">{d}</div></div>'

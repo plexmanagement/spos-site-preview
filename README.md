@@ -5,6 +5,6 @@ PREVIEW MODE (validates, shows its confirmation, **sends nothing**) until an end
 All product screens show labelled SAMPLE DATA for a fictional venue. Pink dashed boxes are placeholders awaiting approval.
 
 - Live preview: https://plexmanagement.github.io/spos-site-preview/
-- Static HTML/CSS/vanilla JS, no framework, no build step at runtime. Source generator: `source/src/build.py`
-  (`python3 source/src/build.py` from a checkout that mirrors the working folder layout: `src/`, `static/` -> writes `site/`).
+- Brand: the real Silent Partner OS brand (tokens, DM Sans, mark) read from the app's public `/static/brand/` assets; see `source/static/brand/`.
+- Static HTML/CSS/vanilla JS, no framework. Generator: `source/src/build.py`.
 - Draft pricing page (`/pricing/`) is intentionally **not linked** and not in the sitemap.

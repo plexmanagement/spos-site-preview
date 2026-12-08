@@ -104,16 +104,16 @@ def header(active):
     return (f'<a class="skip" href="#main">Skip to content</a>'
             + ('<div class="ribbon" role="note"><b>PREVIEW</b> · Not live · Forms send nothing · Not indexed by search engines · Sample data is labelled</div>' if SC.PREVIEW else '')
             + '<header class="hd"><div class="wrap">'
-            f'<a class="brand" href="@/" aria-label="{BRAND} home">{B.wordmark()}</a>'
+            f'<a class="brand" href="@/" aria-label="{BRAND} home">{B.wordmark("@/")}</a>'
             '<nav class="nav" aria-label="Main">'
             f'<a href="@/features/"{cur("features")}>Product</a>'
             f'<details class="dd"><summary{cur("for")}>Who it’s for ▾</summary><div class="dd-p">{NAV_AUD}</div></details>'
             f'<a href="@/tools/"{cur("tools")}>Free tools</a><a href="@/story/"{cur("story")}>Our story</a><a href="@/security/"{cur("security")}>Security</a></nav>'
-            f'<div class="hd-cta">{btn("@/demo/", "Book a demo", "g", "nav_demo", cls="btn-s")}{btn("@/start/", "Start free trial", "p", "nav_trial", cls="btn-s")}</div>'
+            f'<div class="hd-cta"><a class="nav-signin" href="{SC.SIGNIN_URL}" data-track="cta_click" data-cta="nav_signin" style="color:var(--ui-text-2);text-decoration:none;font-weight:500;font-size:14px;margin-right:6px">Sign in</a>{btn("@/demo/", "Book a demo", "g", "nav_demo", cls="btn-s")}{btn("@/start/", "Start free trial", "p", "nav_trial", cls="btn-s")}</div>'
             f'<details class="mnav"><summary aria-label="Menu">{B.ico("menu")}</summary><div class="mnav-p">'
             f'<p class="k">Product</p><a href="@/features/">All features</a>{feats}'
             f'<p class="k">Who it’s for</p>{auds}<p class="k">Free tools</p>{tools}'
-            '<p class="k">Company</p><a href="@/story/">Our story</a><a href="@/security/">Security</a><a href="@/partners/">Partners</a>'
+            f'<p class="k">Company</p><a href="{SC.SIGNIN_URL}">Sign in</a><a href="@/story/">Our story</a><a href="@/security/">Security</a><a href="@/partners/">Partners</a>'
             f'{btn("@/start/", "Start free trial", "p", "mnav_trial")}{btn("@/demo/", "Book a demo", "g", "mnav_demo")}</div></details>'
             '</div></header>')
 
@@ -124,17 +124,17 @@ def footer():
     news = ('<form class="news" data-lead-form="newsletter" data-ok="ok-newsletter" novalidate aria-label="Owner notes newsletter">'
             '<label class="sr" for="nl-email">Email</label><input id="nl-email" name="email" type="email" required placeholder="you@yourbar.com" autocomplete="email">'
             f'{hidden_fields()}<button class="btn btn-p btn-s" type="submit">Subscribe</button></form>'
-            '<p id="ok-newsletter" hidden tabindex="-1" style="color:#4ED39A;margin-top:10px;font-weight:600">Thanks — you are on the list. <span data-pv style="color:#FF9AD9">(Preview: nothing sent.)</span></p>')
+            '<p id="ok-newsletter" hidden tabindex="-1" style="color:var(--ui-ok-ink);margin-top:10px;font-weight:600">Thanks — you are on the list. <span data-pv style="color:#FF9AD9">(Preview: nothing sent.)</span></p>')
     return ('<footer class="ft"><div class="wrap"><div class="ft-g">'
-            f'<div><a class="brand" href="@/" style="margin-bottom:14px">{B.wordmark()}</a><p>See last night without being there. Owner and investor visibility for independent bars and restaurants on Toast.</p>'
-            f'<p style="margin:14px 0 4px;color:#fff;font-weight:700">Owner notes, twice a month</p><p style="margin:0;font-size:14px">Short, practical, no spam.</p>{news}</div>'
+            f'<div><a class="brand" href="@/" style="margin-bottom:14px">{B.wordmark("@/")}</a><p>See last night without being there. Owner and investor visibility for independent bars and restaurants on Toast.</p>'
+            f'<p style="margin:14px 0 4px;color:var(--ui-text);font-weight:600">Owner notes, twice a month</p><p style="margin:0;font-size:14px">Short, practical, no spam.</p>{news}</div>'
             + col('Product', [('@/features/', 'All features')] + [(f'@/features/{f["slug"]}/', f['name']) for f in C.FEATURES[:6]])
             + col('Who it’s for', [(f'@/for/{a["slug"]}/', a['nav']) for a in C.AUDIENCES])
             + col('Free tools', [(f'@/tools/{t["slug"]}/', t['name']) for t in C.TOOLS])
-            + col('Company', [('@/story/', 'Our story'), ('@/security/', 'Security'), ('@/partners/', 'Partners'), ('@/demo/', 'Book a demo'),
+            + col('Company', [('@/story/', 'Our story'), ('@/security/', 'Security'), ('@/partners/', 'Partners'), (SC.SIGNIN_URL, 'Sign in'), ('@/demo/', 'Book a demo'),
                               ('@/start/', 'Start free trial'), ('@/privacy/', 'Privacy (draft)'), ('@/terms/', 'Terms (placeholder)')])
             + f'</div><div class="ft-b"><span>© 2026 {ph("Legal entity name — pending decision", inline=True)} · Silent Partner OS™ {ph("trademark status — pending", inline=True)}</span>'
-            f'<span>Contact: {contact}</span><span>Toast and QuickBooks are trademarks of their owners; no endorsement implied.</span></div></div></footer>')
+            f'<span>silentpartneros.com · Contact: {contact}</span><span>Toast and QuickBooks are trademarks of their owners; no endorsement implied.</span></div></div></footer>')
 
 def mcta(cta):
     return f'<div class="mcta" role="region" aria-label="Get started">{btn("@/demo/", "Demo", "g", cta + "_sticky_demo")}{btn("@/start/", "Start free trial", "p", cta + "_sticky_trial")}</div>'
@@ -148,7 +148,7 @@ def write(path, title, desc, body, active='', schema=None, scripts=(), sitemap=T
     full = title if title.endswith(BRAND) or BRAND in title else f'{title} | {BRAND}'
     canon = url(path if path != '404.html' else '')
     robots = '<meta name="robots" content="noindex,nofollow">' if (SC.PREVIEW or path in ('404.html',) or not sitemap) else '<meta name="robots" content="index,follow">'
-    org = {'@type': 'Organization', '@id': url('') + '#org', 'name': BRAND, 'url': url(''), 'logo': url('assets/img/logo-512.png')}
+    org = {'@type': 'Organization', '@id': url('') + '#org', 'name': BRAND, 'url': url(''), 'logo': url('assets/brand/apple-touch.png')}
     graph = [org] + (schema or [])
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/')
     js = ''.join(f'<script src="@/assets/js/{s}.js?v={VER}" defer></script>' for s in ('site',) + tuple(scripts))
@@ -159,9 +159,9 @@ def write(path, title, desc, body, active='', schema=None, scripts=(), sitemap=T
            f'<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{url("assets/img/og.png")}">'
            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
            f'<meta name="twitter:title" content="{esc(full)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{url("assets/img/og.png")}">'
-           '<link rel="icon" href="@/assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="@/assets/img/apple-touch-icon.png">'
-           '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap">'
+           '<link rel="icon" href="@/assets/brand/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="@/assets/brand/apple-touch.png">'
+           '<link rel="preload" href="@/assets/brand/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>'
+           f'<link rel="stylesheet" href="@/assets/brand/fonts.css?v={VER}"><link rel="stylesheet" href="@/assets/brand/tokens.css?v={VER}">'
            f'<link rel="stylesheet" href="@/assets/css/site.css?v={VER}">'
            f'<script type="application/ld+json">{ld}</script>{SC.head_html()}</head><body>'
            f'{header(active)}<main id="main">{body}</main>{footer()}{mcta(cta) if cta != "start" else ""}{js}</body></html>')
@@ -209,7 +209,7 @@ def page_home():
              ('Last month', 'The books close weeks after month-end. By the time the P&L shows labor creep, it has been costing you for a month.'),
              ('The leaks', 'Comps, discounts, labor on slow nights, out-of-stocks and stale cash counts. You only find them after they have cost money.')]
     prob = ('<section class="sec" aria-labelledby="pr-h"><div class="wrap">'
-            + sec_head('The problem', 'If you are not on the floor, <span style="color:#B0232A">you find out too late.</span>', 'Owners and silent partners of independent bars cannot see their business unless they are standing in it.', hid='pr-h')
+            + sec_head('The problem', 'If you are not on the floor, <span class="bad-t">you find out too late.</span>', 'Owners and silent partners of independent bars cannot see their business unless they are standing in it.', hid='pr-h')
             + '<div class="grid g3">' + ''.join(f'<div class="pain"><h3>{t}</h3><p>{p}</p></div>' for t, p in pains) + '</div>'
             '<p class="callout">The POS shows sales. The books show the P&L weeks late. <em>Neither tells you what to do today.</em> Silent Partner OS answers one question every morning: how did we do, what is off, and who owns the fix.</p>'
             '</div></section>')
@@ -224,11 +224,11 @@ def page_home():
                    f'<p class="lede" style="font-size:1.05rem">{f["sub"]}</p><ul class="ticks">' + ''.join(f'<li>{w}</li>' for w in f['what'][:3]) + '</ul>'
                    f'<a class="more" href="@/features/{k}/" data-track="cta_click" data-cta="tour_{k}">More on {f["name"]} {B.ico("arrow")}</a></div><div>{m}</div></div>')
     tour = ('<section class="sec paper" aria-labelledby="tour-h"><div class="wrap">'
-            + sec_head('Product tour', 'Everything an absent owner needs. <span class="hl" style="color:#B57200">Nothing they don’t.</span>', 'Every screen below shows sample data for a fictional venue.', hid='tour-h')
+            + sec_head('Product tour', 'Everything an absent owner needs. <span class="hl">Nothing they don’t.</span>', 'Every screen below shows sample data for a fictional venue.', hid='tour-h')
             + f'<div data-tabs><div class="tabs" role="tablist" aria-label="Product features">{tabs}</div>{panels}</div>'
             f'<p style="margin-top:34px"><a class="more" href="@/features/" data-track="cta_click" data-cta="tour_all">See all {len(C.FEATURES)} features and what is coming soon {B.ico("arrow")}</a></p></div></section>')
     how = ('<section class="sec" aria-labelledby="how-h"><div class="wrap">'
-           + sec_head('How it works', 'Three steps. <span style="color:#B57200">Our team does the heavy lifting.</span>', hid='how-h')
+           + sec_head('How it works', 'Three steps. <span class="hl">Our team does the heavy lifting.</span>', hid='how-h')
            + '<div class="steps">'
            '<div class="step"><h3>Tell us about your venue</h3><p>Two minutes: your venue, your role (you run it, or you’re an investor), your POS and your books.</p></div>'
            f'<div class="step"><h3>Connect Toast and QuickBooks</h3><p>Our setup team connects your Toast account and maps your QuickBooks accounts with you. Read-only — nothing in your POS changes.</p>{chip("soon")} <span style="font-size:14px;color:var(--muted)">Guided self-serve connection</span></div>'
@@ -282,7 +282,7 @@ def page_audience(a):
                  f'<a class="card" href="@/features/{k}/" data-track="cta_click" data-cta="{a["cta"]}_feat_{k}"><div class="ico">{B.ico(C.FMAP[k]["icon"])}</div><h3>{C.FMAP[k]["name"]}</h3><p>{C.FMAP[k]["sub"]}</p><p style="margin-top:12px">{chip("live")}</p></a>'
                  for k in a['feats']) + '</div></div></section>')
     day = ('<section class="sec dark" aria-labelledby="dy-h"><div class="wrap">' + sec_head('A day with Silent Partner OS', 'What changes on day one.', hid='dy-h')
-           + '<div class="grid g4">' + ''.join(f'<div class="card"><p class="eyebrow" style="margin-bottom:10px">{t}</p><p style="color:#E9EDF2">{d}</p></div>' for t, d in a['day']) + '</div></div></section>')
+           + '<div class="grid g4">' + ''.join(f'<div class="card"><p class="eyebrow" style="margin-bottom:10px">{t}</p><p style="color:var(--ui-text)">{d}</p></div>' for t, d in a['day']) + '</div></div></section>')
     proof = ('<section class="sec-s"><div class="wrap narrow">' + ph(f'Social proof for {a["nav"].lower()}: a quote or result from a real customer in this role — only with written permission. Until then this block stays empty.') + '</div></section>')
     tool = C.TOOLS[0] if a['slug'] in ('owners', 'multi-unit') else (C.TOOLS[1] if a['slug'] == 'investors' else C.TOOLS[2])
     magnet = ('<section class="sec-s paper"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">'
@@ -314,7 +314,7 @@ def page_feature(f):
     m = mock(phone=False) if f['mock'] == 'digest' else mock()
     soon = ''
     if f['soon']:
-        soon = '<div style="margin-top:18px">' + ''.join(f'<p style="margin:0 0 8px">{chip("soon")} <span style="color:#B5BFCC;font-size:15px">{s}</span></p>' for s in f['soon']) + '</div>'
+        soon = '<div style="margin-top:18px">' + ''.join(f'<p style="margin:0 0 8px">{chip("soon")} <span style="color:var(--ui-text-2);font-size:15px">{s}</span></p>' for s in f['soon']) + '</div>'
     hero = (f'<section class="hero hero-alt" aria-labelledby="h1"><div class="wrap"><div>{crumbs([("Product", "@/features/"), (f["name"], "")])}'
             f'<p class="eyebrow">{f["name"]}</p><h1 id="h1">{f["h1"]}</h1><p class="lede">{f["sub"]}</p><p>{chip("live")}</p>'
             f'<div class="cta-row" style="margin-top:20px">{trial("feat_" + f["slug"] + "_trial")}{demo("feat_" + f["slug"] + "_demo")}</div>{soon}</div><div>{m}</div></div></section>')
@@ -351,8 +351,8 @@ def page_calculator():
             + inp('c-tgt', 'target_pct', 'Your target: comps + discounts as % of gross', '3', 'Set your own. The calculator does not assume an industry number.', step='0.1', mx='50')
             + inp('c-locs', 'locations', 'Locations with similar numbers', '1', 'Multiplies the yearly figure. Use 1 for a single venue.')
             + f'</div><div style="margin-top:16px"><button class="btn btn-d" type="submit">Recalculate</button></div></form>')
-    result = ('<div class="result" aria-live="polite"><p class="l">Over your target, per year</p><p class="big" id="r-gap-year">$0</p><p id="r-verdict" style="color:#B5BFCC;margin:0"></p>'
-              '<div class="meter" aria-hidden="true"><i id="r-meter-i"></i><b id="r-meter-t"></b></div><p style="font-size:12.5px;color:#8D97A6;margin:0">Bar = your leakage rate (0–12% scale) · white line = your target</p>'
+    result = ('<div class="result" aria-live="polite"><p class="l">Over your target, per year</p><p class="big" id="r-gap-year">$0</p><p id="r-verdict" style="color:var(--ui-text-2);margin:0"></p>'
+              '<div class="meter" aria-hidden="true"><i id="r-meter-i"></i><b id="r-meter-t"></b></div><p style="font-size:12.5px;color:var(--ui-text-3);margin:0">Bar = your leakage rate (0–12% scale) · white line = your target</p>'
               '<table><tbody><tr><td>Gross sales (net + comps + discounts)</td><td id="r-gross"></td></tr><tr><td>Comps + discounts</td><td id="r-leak"></td></tr>'
               '<tr><td>Leakage rate (of gross)</td><td id="r-rate"></td></tr><tr><td>· Comps % of gross</td><td id="r-comp"></td></tr><tr><td>· Discounts % of gross</td><td id="r-disc"></td></tr>'
               '<tr><td>Your target, in dollars</td><td id="r-target"></td></tr><tr><td>Over target, per month</td><td id="r-gap-month"></td></tr>'
@@ -416,7 +416,7 @@ def page_quiz():
                         field('hc-email', 'email', 'Work email', 'email', ac='email', full=True, err='Enter a valid email') + field('hc-venue', 'venue_name', 'Venue name', req=False, opt=True, full=True, ac='organization') + consent('hc-consent'),
                         'Results on the way', 'We sent your score and your top gaps. When you are ready, start a free trial or book a short walkthrough.')
     res = (f'<section class="sec dark" id="quiz-result" tabindex="-1" hidden aria-live="polite"><div class="wrap calc"><div><p class="eyebrow">Your bar health score</p>'
-           '<p class="score"><span id="q-score">0</span><span style="font-size:28px;color:#8D97A6">/100</span></p><h2 id="q-band" style="margin-top:6px"></h2><p class="lede" id="q-msg"></p>'
+           '<p class="score"><span id="q-score">0</span><span style="font-size:28px;color:var(--ui-text-3)">/100</span></p><h2 id="q-band" style="margin-top:6px"></h2><p class="lede" id="q-msg"></p>'
            f'<h3 style="margin-top:22px">Your top gaps</h3><ul class="gaps" id="q-gaps" data-sc="@/tools/owners-weekly-scorecard/"></ul>'
            '<div class="cta-row" style="margin-top:22px"><a class="btn btn-p" id="q-primary" href="@/start/" data-trial="@/start/" data-demo="@/demo/" data-track="cta_click" data-cta="quiz_primary">Start your free trial</a>'
            '<a class="btn btn-g" id="q-secondary" href="@/demo/" data-trial="@/start/" data-demo="@/demo/" data-track="cta_click" data-cta="quiz_secondary">Or book a demo</a></div>'
@@ -517,13 +517,13 @@ def page_start():
             '<span class="pv-note" data-pv>PREVIEW MODE — nothing was sent. The wizard posts to SPOS_ONBOARDING_ENDPOINT (or HubSpot) in src/site_config.py once Dylan approves where sign-ups go.</span>'
             '<div class="cta-row" style="margin-top:16px"><a class="btn btn-o" href="@/demo/" data-track="cta_click" data-cta="wiz_done_demo">Want to talk first? Book a demo</a><button class="btn btn-o" type="button" data-restart>Start over</button></div></div>'
             '<div class="form-card" id="wiz-fail" tabindex="-1" hidden><h3>That didn’t go through.</h3><p>Nothing was lost — your answers are still here.</p><button class="btn btn-p" type="button" data-retry>Try again</button></div>')
-    side = ('<div class="dark" style="border-radius:18px;padding:28px"><p class="eyebrow">What you get in the trial</p><ul class="side-list">'
+    side = ('<div class="side-box"><p class="eyebrow">What you get in the trial</p><ul class="side-list">'
             '<li><span class="side-n">1</span><div><b>Morning digest</b><span>Last night at 7:15 AM, with owners on every fix.</span></div></li>'
             '<li><span class="side-n">2</span><div><b>Daily Ops & night report</b><span>Sales, guests, labor by daypart — written up for you.</span></div></li>'
             '<li><span class="side-n">3</span><div><b>Owner panel & cash</b><span>Payables and cash counts, stale counts flagged.</span></div></li>'
             '<li><span class="side-n">4</span><div><b>Seats for your partners</b><span>Read-only investor seats.</span></div></li></ul>'
-            '<p style="color:#8D97A6;font-size:14px;margin:18px 0 0">14 days free · No card to start · Toast + QuickBooks Online today</p></div>')
-    body = ('<section class="sec paper" style="padding-top:48px" aria-labelledby="h1"><div class="wrap"><div class="wiz-head">' + crumbs([('Start free trial', '')]).replace('#C9D1DC', 'inherit')
+            '<p style="color:var(--ui-text-3);font-size:14px;margin:18px 0 0">14 days free · No card to start · Toast + QuickBooks Online today</p></div>')
+    body = ('<section class="sec paper" style="padding-top:48px" aria-labelledby="h1"><div class="wrap"><div class="wiz-head">' + crumbs([('Start free trial', '')])
             + '<h1 id="h1" style="font-size:clamp(2rem,4vw,3rem)">Start your free trial.</h1><p class="lede">See your own last night tomorrow morning.</p>'
             '<div class="wiz-top"><span id="wiz-count">Step 1 of 5</span><span>About 2 minutes</span></div>'
             '<div class="prog" role="progressbar" aria-label="Sign-up progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i></div>'
@@ -548,7 +548,7 @@ def page_demo():
     body = ('<section class="hero hero-alt" aria-labelledby="h1"><div class="wrap"><div>' + crumbs([('Book a demo', '')])
             + '<p class="eyebrow">Book a demo</p><h1 id="h1">See it on a real bar’s rhythm — in 20 minutes.</h1>'
             '<p class="lede">A short walkthrough with our team: the morning digest, Daily Ops, the owner panel and cash, and how setup works for your venue.</p>'
-            '<ul class="ticks" style="color:#E9EDF2"><li>What a morning looks like for an owner who is not there</li><li>How we connect Toast and QuickBooks (read-only)</li><li>Which plan fits your locations</li><li>Straight answers on what is live and what is coming soon</li></ul></div>'
+            '<ul class="ticks" style="color:var(--ui-text)"><li>What a morning looks like for an owner who is not there</li><li>How we connect Toast and QuickBooks (read-only)</li><li>Which plan fits your locations</li><li>Straight answers on what is live and what is coming soon</li></ul></div>'
             f'<div>{B.mock_owner()}</div></div></section>'
             f'<section class="sec paper"><div class="wrap calc"><div><p class="eyebrow">Pick a time</p><h2>Choose a time that works.</h2>{cal}</div><div><p class="eyebrow">Or tell us when</p><h2>Request a time.</h2>{form}</div></div></section>'
             + final_cta('demo', h='Rather just try it?', lede='Start a 14-day free trial. Our setup team still helps you connect.'))
@@ -654,7 +654,7 @@ def page_partners():
 
 # ------------------------------------------------------------------ LEGAL
 def page_privacy():
-    body = ('<div class="draft-banner" role="note">DRAFT · FOR ATTORNEY REVIEW · NOT IN EFFECT</div><section class="sec"><div class="wrap legal">' + crumbs([('Privacy policy (draft)', '')]).replace('#C9D1DC', 'inherit')
+    body = ('<div class="draft-banner" role="note">DRAFT · FOR ATTORNEY REVIEW · NOT IN EFFECT</div><section class="sec"><div class="wrap legal">' + crumbs([('Privacy policy (draft)', '')])
             + '<h1 style="font-size:2.4rem">Privacy policy</h1><p><i>Draft prepared for attorney review. Effective date: ' + ph('date', inline=True) + '. Company: ' + ph('legal entity name and address', inline=True) + '.</i></p>'
             '<h2>1. Who we are</h2><p>Silent Partner OS (“we”, “us”) provides software that helps owners, investors and managers of bars and restaurants see their business. This policy explains what we collect on this website and in the product, why, and your choices.</p>'
             '<h2>2. What we collect on this website</h2><ul><li><b>Information you give us</b> in forms: name, email, phone, venue name, role, number of locations, the systems you use, and anything you type in a notes field.</li>'
@@ -672,7 +672,7 @@ def page_privacy():
     write('privacy/', f'Privacy policy (draft) | {BRAND}', 'Draft privacy policy for Silent Partner OS — for attorney review.', body, cta='privacy', sitemap=True)
 
 def page_terms():
-    body = ('<div class="draft-banner" role="note">PLACEHOLDER · TERMS OF SERVICE NOT YET WRITTEN</div><section class="sec"><div class="wrap legal">' + crumbs([('Terms (placeholder)', '')]).replace('#C9D1DC', 'inherit')
+    body = ('<div class="draft-banner" role="note">PLACEHOLDER · TERMS OF SERVICE NOT YET WRITTEN</div><section class="sec"><div class="wrap legal">' + crumbs([('Terms (placeholder)', '')])
             + '<h1 style="font-size:2.4rem">Terms of service</h1>'
             + ph('Terms of service and subscription agreement — to be drafted by counsel. Should cover: trial terms, per-location subscription and billing, cancellation, data ownership (the venue owns its data), acceptable use, AI-written content disclaimer, uptime/support commitments, limitation of liability, governing law, and the white-glove setup and Silent Partner Review service terms.')
             + '</div></section>')
@@ -693,10 +693,6 @@ def copy_static():
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     os.makedirs(OUT, exist_ok=True)
     shutil.copytree(STATIC, os.path.join(OUT, 'assets'))
-    with open(os.path.join(OUT, 'assets', 'img', 'favicon.svg'), 'w') as fh:
-        fh.write(B.FAVICON_SVG)
-    with open(os.path.join(OUT, 'assets', 'img', 'logo.svg'), 'w') as fh:
-        fh.write(B.FAVICON_SVG)
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
 
 def seo_files():
