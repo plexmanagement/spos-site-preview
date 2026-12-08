@@ -1,0 +1,22 @@
+name: unpack-site-bundle
+# The publishing connector pushes a few text files per call, so the whole static site (HTML, CSS, JS, PNGs) is
+# pushed as ONE base64 tarball in bundle/. This job unpacks it into the repo root, removes the bundle and commits.
+on:
+  push:
+    paths: ['bundle/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          for f in bundle/*.tgz.b64; do base64 -d "$f" | tar xzf - -C . ; done
+          git rm -q -r bundle
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Unpack site bundle" && git push)
