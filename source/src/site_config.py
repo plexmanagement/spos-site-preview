@@ -24,8 +24,16 @@ Placeholders only, not real IDs:
 
 PREVIEW = True
 
-# Public base URL of the PREVIEW (GitHub Pages). Replace with the production domain at launch.
-SITE_URL = 'https://plexmanagement.github.io/spos-site-preview/'
+# Brand domain used for canonical / OG / sitemap URLs. NOTE: silentpartneros.com currently serves the live APP login; DECIDED (Dylan,
+# Dec 8 2026): marketing site goes at the root, the app moves to app.silentpartneros.com. Nothing is changed in DNS/Cloudflare by this
+# preview; PREVIEW=True keeps every page noindex, so these canonicals point nowhere real until the cutover.
+# The preview itself is served from https://plexmanagement.github.io/spos-site-preview/ (GitHub Pages).
+SITE_URL = 'https://silentpartneros.com/'
+
+# Where the product lives after the cutover (placeholder, preview only; nothing there yet).
+APP_URL = 'https://app.silentpartneros.com'
+SIGNIN_URL = APP_URL + '/login'        # header "Sign in" link (the app's existing /login path)
+TRIAL_HANDOFF_URL = APP_URL            # where a real trial account would be created once self-serve exists (unused in preview)
 
 # Trial signup wizard (/start/). Receives JSON: {fields..., form_id, utm_*, landing_page, referrer, submitted_at}.
 # Could be a HubSpot form-submission URL, a Zapier/Make webhook, or a future SPOS intake API.
@@ -54,7 +62,7 @@ def config_json():
     import json
     return json.dumps({'preview': PREVIEW, 'onboardingEndpoint': SPOS_ONBOARDING_ENDPOINT, 'leadEndpoint': LEAD_FORM_ENDPOINT,
                        'hubspotPortalId': HUBSPOT_PORTAL_ID, 'hubspotRegion': HUBSPOT_REGION, 'hubspotFormGuids': HUBSPOT_FORM_GUIDS,
-                       'ga4Id': GA4_MEASUREMENT_ID, 'gtmId': GTM_CONTAINER_ID, 'demoCalendarUrl': DEMO_CALENDAR_URL},
+                       'ga4Id': GA4_MEASUREMENT_ID, 'gtmId': GTM_CONTAINER_ID, 'demoCalendarUrl': DEMO_CALENDAR_URL, 'appUrl': APP_URL, 'signinUrl': SIGNIN_URL, 'trialHandoffUrl': TRIAL_HANDOFF_URL},
                       separators=(',', ':'))
 
 

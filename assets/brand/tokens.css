@@ -1,0 +1,100 @@
+/* Silent Partner OS — design tokens. Two layers; brand themes are a third.
+
+   1. Primitives: raw scales with no meaning attached.
+   2. Semantic (--ui-*): what a color or size is FOR. Dark is the default;
+      [data-theme="light"] swaps the colors only.
+   3. Brand themes (themes/<brand>.css, scoped to [data-brand]) override
+      semantic tokens only. Components never read a brand token directly.
+
+   --ui-*, not --bg / --text: seven page templates already define those short
+   names for themselves (docs/ui-plan.md 3.2). The older --sp-* names in sp.css
+   are aliases of these until every page has moved over.
+
+   Every text/surface pair here passes 4.5:1 and every status fill or focus
+   ring 3:1, in both modes: scripts/check_contrast.py --brand sp, in CI. */
+
+:root {
+  /* Space: 8pt grid with a 4pt half step */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* Type: size / line height, line heights on the 4pt grid */
+  --t-caption: 12px;  --t-caption-lh: 16px;
+  --t-meta:    13px;  --t-meta-lh:    20px;
+  --t-body:    16px;  --t-body-lh:    24px;
+  --t-title:   20px;  --t-title-lh:   28px;
+  --t-h2:      24px;  --t-h2-lh:      32px;
+  --t-h1:      28px;  --t-h1-lh:      36px;
+  --t-display: 40px;  --t-display-lh: 44px;   /* one per screen at most */
+
+  /* Radius */
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-pill: 999px;
+
+  /* Motion: transform and opacity only */
+  --m-fast: 120ms; --m-base: 180ms; --m-slow: 240ms;
+  --m-ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* Hit area */
+  --hit: 44px;  --hit-primary: 48px;
+
+  /* Page frame: one width for every page body, centered right of the rail.
+     Long prose may sit narrower inside it; nothing sits wider. */
+  --ui-page-max: 1200px;  --ui-page-pad: var(--s-5);
+
+  /* Native controls (a select's open list, scrollbars) draw dark. */
+  color-scheme: dark;
+
+  /* Faces. DM Sans is self-hosted (fonts/fonts.css); a brand may name a
+     display face for headings and big numbers, never for body text. */
+  --ui-font: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
+  --ui-font-display: var(--ui-font);
+
+  /* ---- Semantic, dark (default). Values are today's --sp-* colors. ---- */
+  --ui-bg:      #07090E;   /* page            (was --sp-field)   */
+  --ui-surface: #10141C;   /* bars, tiles     (was --sp-surface) */
+  --ui-raised:  #171C26;   /* controls        (was --sp-raised)  */
+  --ui-line:    #2A3140;   /* dividers, not component edges */
+  --ui-edge:    #5A6375;   /* a field's border: 3:1 (WCAG 1.4.11) */
+
+  --ui-text:    #F3F6FA;
+  --ui-text-2:  #8B93A3;   /* (was --sp-mute) */
+  --ui-text-3:  #7F8798;   /* quietest text that still passes on Raised */
+
+  --ui-accent:     #1E6CFF;  /* fills, keylines, current-page hairline (was --sp-blue) */
+  --ui-accent-ink: #8DB4FF;  /* accent as text: Blue itself is 4.08:1 on Surface */
+  --ui-on-accent:  #FFFFFF;  /* label on an accent fill */
+  --ui-focus:      #8DB4FF;  /* 2px ring, 2px offset */
+  --ui-brand:      #1E6CFF;  /* a brand's keyline and display color. Never a status. */
+
+  --ui-ok:   #3D9A6A;  --ui-ok-ink:   #6CCB98;  --ui-ok-fill:   rgba(61, 154, 106, .15);
+  --ui-warn: #C9A24A;  --ui-warn-ink: #E2C16F;  --ui-warn-fill: rgba(201, 162, 74, .15);
+  --ui-bad:  #C45C4A;  --ui-bad-ink:  #EE8C7A;  --ui-bad-fill:  rgba(196, 92, 74, .15);
+}
+
+/* Phone: the page frame's side pad drops to 12, with the shell's (sp.css). */
+@media (max-width: 900px) { :root { --ui-page-pad: var(--s-3); } }
+
+/* Light. Opt-in (PR 7 adds the toggle); defined now so both modes are checked. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ui-bg:      #F6F7F9;
+  --ui-surface: #FFFFFF;
+  --ui-raised:  #EEF0F4;
+  --ui-line:    #D9DDE4;
+  --ui-edge:    #7A8293;
+
+  --ui-text:    #10141C;
+  --ui-text-2:  #4A5262;
+  --ui-text-3:  #5C6474;
+
+  --ui-accent:     #1E6CFF;
+  --ui-accent-ink: #1450C8;
+  --ui-on-accent:  #FFFFFF;
+  --ui-focus:      #1450C8;
+  --ui-brand:      #1E6CFF;
+
+  --ui-ok:   #2F8A5A;  --ui-ok-ink:   #1E6B44;  --ui-ok-fill:   rgba(47, 138, 90, .14);
+  --ui-warn: #8F6C14;  --ui-warn-ink: #7A5A12;  --ui-warn-fill: rgba(201, 162, 74, .22);
+  --ui-bad:  #C45C4A;  --ui-bad-ink:  #A63A28;  --ui-bad-fill:  rgba(196, 92, 74, .14);
+}

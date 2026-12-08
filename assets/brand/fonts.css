@@ -1,0 +1,40 @@
+/* Silent Partner OS — the one family, served from here.
+
+   DM Sans 4.004 (OFL, see OFL-DMSans.txt), variable on optical size and weight,
+   cut to 400–700 and to the Latin a bar's screens use. Built from the upstream
+   source rather than Google's copy because Google's Latin file drops `tnum`,
+   and every $ and % on these pages asks for tabular figures. `tnum` is kept
+   for the ten digits only (tools/build_fonts.py says why).
+
+   "DM Sans Fallback" is Arial sized to DM Sans's width and line box, so the
+   swap from fallback to DM Sans moves nothing (measured on the font files). */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+                 U+2013-2014, U+2018-201E, U+2022, U+2026, U+2030, U+2032-2033, U+2039-203A,
+                 U+20AC, U+2122, U+2190-2193, U+2212, U+2264-2265;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/dm-sans-italic-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+                 U+2013-2014, U+2018-201E, U+2022, U+2026, U+2030, U+2032-2033, U+2039-203A,
+                 U+20AC, U+2122, U+2190-2193, U+2212, U+2264-2265;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  size-adjust: 103.04%;
+  ascent-override: 96.27%;
+  descent-override: 30.09%;
+  line-gap-override: 0%;
+}
+
